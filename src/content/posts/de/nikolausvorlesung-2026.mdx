@@ -70,7 +70,7 @@ Das Licht ist laut Nikolaus das Einfachste. Sommer begann trotzdem nicht mit ein
 
 Ein in z-Richtung unendlich langer, geerdeter, metallischer Hohlleiter mit rechteckigem Querschnitt schließt das Volumen $0 \le x \le b$ und $0 \le y \le a$ ein. Im Inneren ist ein Medium mit der Dielektrizitätskonstante $\varepsilon$. In der Trennfläche sitzt eine dünne leitende Folie mit der konstanten Spannung $U$. Gesucht ist das elektrische Potential im Querschnitt.
 
-Sommer nannte das scherzhaft das **„Nutenproblem“**. Eine Nut ist eine Rille, wie man sie etwa in elektrischen Maschinen findet. Ernst gemeint war der Name nicht, so wie auch der ganze Vortrag nicht ernst gemeint war.
+Sommer nannte das scherzhaft das **„Nutenproblem“**. Eine Nut ist eine Rille, wie man sie etwa in elektrischen Maschinen findet. Der Vortrag hatte ohnehin nicht den Anspruch, ernst zu sein.
 
 Die Folie leitet mit einer Umdichtung von Goethes Faust ein. Mephisto rät dem Schüler dort, sich „an die Metaphysik“ zu machen. Hier heißt es:
 
@@ -147,7 +147,7 @@ $$
 V(x,y) = \frac{4U}{\pi} \sum_{n = 1, 3, 5, \dots} \frac{1}{n} \, \frac{\sinh(n\pi x/a)}{\sinh(n\pi b/a)} \, \sin\!\left(\frac{n\pi y}{a}\right)
 $$
 
-Ich habe die Lösung numerisch nachgerechnet. Am rechten Rand kommt $U$ heraus, an den anderen drei Rändern null, und die Laplace-Gleichung ist erfüllt. In den beiden rechten Ecken springt das Potential von $U$ auf null. Die Reihe konvergiert dort deshalb nur langsam.
+Ich habe die Lösung numerisch nachgerechnet. Am rechten Rand kommt $U$ heraus, an den anderen drei Rändern null, und die Laplace-Gleichung ist erfüllt. In den beiden rechten Ecken springt das Potential von $U$ auf null. Genau in den Ecken liefert die Reihe wegen der Sinusterme exakt null, in der Nähe der Ecken konvergiert sie nur langsam (Gibbs-Phänomen).
 
 ![Eine Folie mit der ausgeschriebenen Fourier-Reihe der Rechteckschwingung und dem eingerahmten Endergebnis für das Potential V(x,y).](../../../assets/images/posts/nikolausvorlesung-2026/fourier-reihe.jpg)
 
@@ -157,9 +157,9 @@ Die Äquipotentiallinien dazu zeigte Sommer unter der Überschrift „Die Lösun
 
 ### Dann die Schaltungstechnik
 
-Nun kommt die zweite Idee. Im Foliensatz heißt es: „Potenzial und Feld sind nun bekannt, doch dunkel blieb die Tann im Land.“ Also zur **Schaltungstechnik**. Die Lichterkette ist hier eine Kette aus Widerständen $R$ und Lampen.
+Nun kommt die zweite Idee. Im Foliensatz heißt es: „Potenzial und Feld sind nun bekannt, doch dunkel blieb die Tann im Land.“ Also zur **Schaltungstechnik**. Die Lichterkette ist hier ein **Leiternetzwerk**: In der Längsrichtung liegen Widerstände $R$, und die Lampen hängen in den Querzweigen.
 
-![Eine Folie mit einer Batterie, sechs Widerständen und sechs Lampen in Reihe, darüber die Zeilen „Potenzial und Feld sind nun bekannt, doch dunkel blieb die Tann im Land“.](../../../assets/images/posts/nikolausvorlesung-2026/schaltung.jpg)
+![Eine Folie mit einer Batterie, sechs Längswiderständen und sechs Lampen in den Querzweigen, darüber die Zeilen „Potenzial und Feld sind nun bekannt, doch dunkel blieb die Tann im Land“.](../../../assets/images/posts/nikolausvorlesung-2026/schaltung.jpg)
 
 Zuerst der einfachste Fall, der **Spannungsteiler** aus zwei Widerständen. Man stellt Gleichungen für die Knoten auf (die Summe der Ströme in einen Knoten ist null), fügt die Spannungsquelle als Zwangsbedingung hinzu und schreibt alles in eine Matrix. Heraus kommt
 
@@ -167,7 +167,7 @@ $$
 u_\text{aus} = \frac{R_2}{R_1 + R_2} \, U_0
 $$
 
-Diese Matrixform nennt man **Knotenpotentialverfahren**. Dann geht es mit Zehn weiter, passend zu Goethe, dessen Hexeneinmaleins aus dem Faust hier „Netzwerk-Einmaleins“ heißt: „Aus Eins mach Zehn, und Zwei lass gehn, und V-Drei mach gleich, so bist du reich.“ Für zwei Stufen ergibt sich
+Weil der Strom der Spannungsquelle als zusätzliche Unbekannte in der Matrix steht, heißt dieses Verfahren genauer **modifiziertes Knotenpotentialverfahren** (englisch MNA). Dann geht es mit Zehn weiter, passend zu Goethe, dessen Hexeneinmaleins aus dem Faust hier „Netzwerk-Einmaleins“ heißt: „Aus Eins mach Zehn, und Zwei lass gehn, und V-Drei mach gleich, so bist du reich.“ Für zwei Stufen ergibt sich
 
 $$
 V_3 = \frac{R_2 R_4 \, U_0}{R_1 R_2 + R_1 R_3 + R_2 R_3 + R_1 R_4 + R_2 R_4}
@@ -292,7 +292,7 @@ Unten rechts steht die gesuchte Zahl: $T(3, 10) = \max\{9,\; 7 + T(2, 5)\} = \ma
 
 <Callout type="info" title="Ergänzung von mir">
 
-Der Aufwand wächst mit $n \cdot W$, also mit der Anzahl der Geschenke mal der Tragfähigkeit. Man nennt das **pseudopolynomiell**, denn $W$ steckt als Zahl in der Eingabe und nicht als Länge. Das Rucksackproblem ist deshalb trotz dieses Verfahrens **NP-schwer**. Der Python-Code dazu ist kurz:
+Der Aufwand wächst mit $n \cdot W$, also mit der Anzahl der Geschenke mal der Tragfähigkeit. Man nennt das **pseudopolynomiell**: Es ist polynomiell in der Zahl $W$, aber nicht in der Länge der Eingabe, denn $W$ braucht nur etwa $\log W$ Stellen. Das widerspricht nicht dazu, dass das Rucksackproblem **NP-schwer** ist (genauer: schwach NP-schwer). Der Python-Code dazu ist kurz:
 
 ```python
 def rucksack(geschenke, kapazitaet):
@@ -319,7 +319,7 @@ Nun wollte der Nikolaus selbst eine Vorlesung halten. Dazu braucht man an einer 
 
 Seine Kritik: Man verbringt viel Zeit mit Kennzahlen und Evaluationsverfahren, statt über Inhalte zu reden.
 
-<Callout type="info" title="Ergänzung von mir: Prozent bei kleinen Zahlen">Auf einer der Folien steht für die Matrikel 2023 „5 Studierende, davon 2 weiblich, 40 %“. Wie sicher ist so eine Zahl? Ein **Wilson-Intervall** zum 95-Prozent-Niveau sagt, in welchem Bereich der „wahre“ Anteil mit dieser Sicherheit liegen kann. Für 2 von 5 reicht es von **12 % bis 77 %**, für 2 von 9 (2022, 22 %) von **6 % bis 55 %**. Zwei Prozentzahlen, die weit auseinander liegen, sind bei so wenigen Personen statistisch nicht zu unterscheiden. Das ist der Kern der Pointe von „Statistik der kleinen Zahlen“.</Callout>
+<Callout type="info" title="Ergänzung von mir: Prozent bei kleinen Zahlen">Auf einer der Folien steht für die Matrikel 2023 „5 Studierende, davon 2 weiblich, 40 %“. Für diese Matrikel ist die Zahl exakt, denn sie ist eine Vollerhebung: Es wurden alle fünf gezählt. Anders wird es, sobald man daraus etwas über „den Studiengang“ ableiten will, etwa dass der Frauenanteil bei 40 % liegt. Dann behandelt man die Matrikel als Stichprobe, und ein **Wilson-Intervall** zum 95-Prozent-Niveau zeigt die Unsicherheit. Es ist so konstruiert, dass es bei vielen wiederholten Stichproben in 95 % der Fälle den wahren Anteil überdeckt. Für 2 von 5 reicht es von **12 % bis 77 %**, für 2 von 9 (2022, 22 %) von **6 % bis 55 %**. Die beiden Intervalle überlappen stark, die Prozentwerte sind bei so wenigen Personen also kaum zu unterscheiden. Das ist der Kern der Pointe von „Statistik der kleinen Zahlen“.</Callout>
 
 ## Baustelle 3: Die vergessene Weihnachtsmusik
 
@@ -335,13 +335,13 @@ Der Nikolaus hat die Namen seiner Weihnachtslieder vergessen. Wer hilft? Fourier
 
 <Callout type="info" title="Ergänzung von mir">
 
-Rechnerisch verwendet man dafür die **diskrete Fourier-Transformation** (DFT). Sie berechnet aus $N$ Messwerten $x_n$ die Stärke jeder Frequenz $k$:
+Rechnerisch verwendet man dafür die **diskrete Fourier-Transformation** (DFT). Sie berechnet aus $N$ Messwerten $x_n$ für jede Frequenz $k$ einen komplexen Koeffizienten $X_k$:
 
 $$
 X_k = \sum_{n=0}^{N-1} x_n \, e^{-2\pi \mathrm{i}\, k n / N}
 $$
 
-Die **FFT** ist keine andere Transformation, sondern ein schneller Algorithmus für genau diese Summe. Er braucht etwa $N \log N$ statt $N^2$ Rechenschritte. Ein Spektrogramm entsteht, indem man die DFT für viele kurze Zeitfenster hintereinander berechnet.
+Der Betrag $|X_k|$ gibt die Stärke der Frequenz an, das Argument ihre Phase. Die **FFT** ist keine andere Transformation, sondern ein schneller Algorithmus für genau diese Summe. Er braucht etwa $N \log N$ statt $N^2$ Rechenschritte. Ein Spektrogramm entsteht, indem man die DFT für viele kurze Zeitfenster hintereinander berechnet und die Beträge $|X_k|$ als Farben aufträgt.
 
 </Callout>
 
