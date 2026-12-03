@@ -290,6 +290,7 @@ Unten rechts steht die gesuchte Zahl: $T(3, 10) = \max\{9,\; 7 + T(2, 5)\} = \ma
 
 ![Die Tabelle der Elfen mit den maximalen Kinderlächeln für jede Auswahl von Geschenken und jede Platzgröße, unten rechts die 14 hervorgehoben.](../../../assets/images/posts/nikolausvorlesung-2026/elfen-tabelle.jpg)
 
+{/* TEMP ausgeblendet (Ergänzung von mir):
 <Callout type="info" title="Ergänzung von mir">
 
 Der Aufwand wächst mit $n \cdot W$, also mit der Anzahl der Geschenke mal der Tragfähigkeit. Man nennt das **pseudopolynomiell**: Es ist polynomiell in der Zahl $W$, aber nicht in der Länge der Eingabe, denn $W$ braucht nur etwa $\log W$ Stellen. Das widerspricht nicht dazu, dass das Rucksackproblem **NP-schwer** ist (genauer: schwach NP-schwer). Der Python-Code dazu ist kurz:
@@ -310,6 +311,7 @@ print(T[3][10])  # 14
 ```
 
 </Callout>
+*/}
 
 ## Zwischenspiel: Master of Disaster
 
@@ -319,7 +321,9 @@ Nun wollte der Nikolaus selbst eine Vorlesung halten. Dazu braucht man an einer 
 
 Seine Kritik: Man verbringt viel Zeit mit Kennzahlen und Evaluationsverfahren, statt über Inhalte zu reden.
 
+{/* TEMP ausgeblendet (Ergänzung von mir):
 <Callout type="info" title="Ergänzung von mir: Prozent bei kleinen Zahlen">Auf einer der Folien steht für die Matrikel 2023 „5 Studierende, davon 2 weiblich, 40 %“. Für diese Matrikel ist die Zahl exakt, denn sie ist eine Vollerhebung: Es wurden alle fünf gezählt. Anders wird es, sobald man daraus etwas über „den Studiengang“ ableiten will, etwa dass der Frauenanteil bei 40 % liegt. Dann behandelt man die Matrikel als Stichprobe, und ein **Wilson-Intervall** zum 95-Prozent-Niveau zeigt die Unsicherheit. Es ist so konstruiert, dass es bei vielen wiederholten Stichproben in 95 % der Fälle den wahren Anteil überdeckt. Für 2 von 5 reicht es von **12 % bis 77 %**, für 2 von 9 (2022, 22 %) von **6 % bis 55 %**. Die beiden Intervalle überlappen stark, die Prozentwerte sind bei so wenigen Personen also kaum zu unterscheiden. Das ist der Kern der Pointe von „Statistik der kleinen Zahlen“.</Callout>
+*/}
 
 ## Baustelle 3: Die vergessene Weihnachtsmusik
 
@@ -333,6 +337,7 @@ Der Nikolaus hat die Namen seiner Weihnachtslieder vergessen. Wer hilft? Fourier
 
 ![Eine Folie mit der Überschrift „Zeitbereich, Frequenzbereich, Spektrogramm“. Links ein Klavier-Lernprogramm mit „Jingle Bells“, rechts das zugehörige Spektrogramm.](../../../assets/images/posts/nikolausvorlesung-2026/spektrogramm.jpg)
 
+{/* TEMP ausgeblendet (Ergänzung von mir):
 <Callout type="info" title="Ergänzung von mir">
 
 Rechnerisch verwendet man dafür die **diskrete Fourier-Transformation** (DFT). Sie berechnet aus $N$ Messwerten $x_n$ für jede Frequenz $k$ einen komplexen Koeffizienten $X_k$:
@@ -344,6 +349,7 @@ $$
 Der Betrag $|X_k|$ gibt die Stärke der Frequenz an, das Argument ihre Phase. Die **FFT** ist keine andere Transformation, sondern ein schneller Algorithmus für genau diese Summe. Er braucht etwa $N \log N$ statt $N^2$ Rechenschritte. Ein Spektrogramm entsteht, indem man die DFT für viele kurze Zeitfenster hintereinander berechnet und die Beträge $|X_k|$ als Farben aufträgt.
 
 </Callout>
+*/}
 
 Dann durfte das Publikum raten. Sommer zeigte Spektrogramme von Weihnachtsliedern und spielte sie an. Erkannt wurden unter anderem „O Tannenbaum“ und „Stille Nacht, heilige Nacht“. Sommer: Das Publikum sei besser als der Computer.
 
