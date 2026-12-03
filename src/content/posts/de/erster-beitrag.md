@@ -6,7 +6,7 @@ tags: []
 categories: []
 draft: false
 math: false
-pinned: true
+pinned: false
 heroImage: ../../../assets/images/posts/erster-beitrag/erinnerungen-hero.jpg
 heroImageAlt: 'Smartphone mit einem Naturfoto auf dem Display, umgeben von ausgedruckten Erinnerungsfotos'
 ---
