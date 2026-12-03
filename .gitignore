@@ -25,6 +25,7 @@ pnpm-debug.log*
 # editor
 .idea/
 .claude/
+.vscode/
 
 # os
 .DS_Store
