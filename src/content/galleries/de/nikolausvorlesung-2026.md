@@ -46,6 +46,9 @@ images:
   - src: ../../../assets/images/galleries/nikolausvorlesung-2026/13-schaltungstechnik.jpg
     alt: 'Folie mit einer Batterie, Widerständen und leuchtenden Lampen in einer Kette'
     caption: 'Auf zur Schaltungstechnik'
+  - src: ../../../assets/images/galleries/nikolausvorlesung-2026/13a-goethe-hilft.jpg
+    alt: 'Folie „Goethe hilft…“ mit dem Vers „Aus Eins mach Zehn, und Zwei lass gehn, und V-Drei mach gleich, so bist du reich“, zwei Schaltungen mit Widerständen, einer Matrix für die Knotenspannungen und einem Comic-Goethe'
+    caption: 'Goethe hilft: „Aus Eins mach Zehn“'
   - src: ../../../assets/images/galleries/nikolausvorlesung-2026/14-riesenformel.jpg
     alt: 'Folie, die vollständig mit einer riesigen Formel aus Widerstandsnamen gefüllt ist'
     caption: 'Eine Formel, die die ganze Folie füllt'
