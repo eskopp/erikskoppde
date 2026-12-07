@@ -1,0 +1,42 @@
+---
+title: 'Seminarfach und JavaCrypt'
+description: 'Ein Schulprojekt für das Abitur 2018, das ich erst 2023 hochgeladen habe, und was ich seitdem daran verändert habe.'
+pubDate: 2026-05-20
+tags: ['Java', 'Kryptografie']
+sections: ['blog', 'code']
+draft: false
+heroImage: ../../../assets/images/posts/javacrypt/titelbild.png
+heroImageAlt: 'Terminalsitzung mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln, Dateikopf mit der Kennung JCRYPT und Entschlüsseln'
+---
+
+Am 1. April 2018 war das Projekt fertig. Ein paar Wochen später stand das Abitur an, und ein kleines Java-Programm, das Dateien verschlüsselt, war der praktische Teil meiner Seminarfacharbeit. Danach lag es jahrelang auf meinen Festplatten. Hochgeladen habe ich es erst im November 2023, deshalb steht dort auf GitHub ein Datum, das aussieht, als wäre es damals entstanden. Entstanden ist es 2018.
+
+## Das Seminarfach
+
+Das Seminarfach ist ein Schulfach, in dem man über längere Zeit an einem eigenen Thema arbeitet, eine schriftliche Arbeit schreibt und sie am Ende vor Publikum verteidigt. Bei mir gehörte zur Arbeit ein praktischer Teil: JavaCrypt.
+
+Die Arbeit selbst als Text habe ich auf meinen Platten und in meinen Sicherungen nicht wiedergefunden. Auch frühere Stände des Codes sind verloren. Im Verlauf auf GitHub ist der Code schon im ersten Commit fertig, denn ich habe damals nur das Endergebnis hochgeladen. Ein altes Klassendiagramm aus dem Projekt ist erhalten geblieben und zeigt, wie der Code früher aussah.
+
+## So funktionierte das Programm von 2018
+
+Man erzeugte ein Schlüsselpaar, verschlüsselte mit dem öffentlichen Schlüssel und entschlüsselte mit dem privaten. Alles lief über die Kommandozeile. Das Verfahren war einfach gebaut: Die Datei wurde Stück für Stück direkt mit RSA verschlüsselt, die Schlüssel lagen als gespeicherte Java-Objekte in Dateien. Für ein Schulprojekt reichte das, um das Prinzip zu zeigen. Als Werkzeug für echte Daten taugte es nicht, und das ist bis heute nicht sein Zweck.
+
+## Von 2023 bis heute
+
+Seit dem Upload habe ich viel daran gearbeitet, aber nicht, um aus JavaCrypt ein sicheres Werkzeug zu machen. Mich hat gereizt, was man an einem so kleinen Programm lernen kann.
+
+Ein Beispiel ist der Exitcode. Früher konnte ein Befehl eine Fehlermeldung ausgeben und trotzdem „Erfolg“ melden. Für ein Skript sah das dann so aus, als hätte alles geklappt. Heute meldet JavaCrypt Fehler auch über den Exitcode. Eine vorhandene Ausgabedatei wird nur mit `--force` ersetzt, und beim Entschlüsseln schreibt das Programm erst in eine temporäre Datei und verschiebt sie nach der Prüfung an den Zielpfad.
+
+## Das neue Dateiformat
+
+Für jede Datei erzeugt JavaCrypt einen zufälligen AES-Schlüssel und verschlüsselt damit den Inhalt. Diesen Schlüssel verschlüsselt es mit dem öffentlichen RSA-Schlüssel des Empfängers und legt ihn im Dateikopf ab. Zum Entschlüsseln holt der Empfänger ihn mit seinem privaten Schlüssel zurück. So ist RSA nur für wenige Bytes zuständig und AES für die Masse der Daten.
+
+Der Inhalt wird in Blöcken mit AES-256-GCM verarbeitet. Dadurch bleibt der Speicherbedarf auch bei großen Dateien klein, und jeder Block wird auf Veränderungen geprüft. Spannend ist der Fall, dass jemand eine verschlüsselte Datei genau an einer Blockgrenze abschneidet. Jeder übrig gebliebene Block ist für sich vollständig und in Ordnung. Deshalb gehört in die Prüfung jedes Blocks auch seine Position und die Information, ob er der letzte ist. Beim Lesen wäre dann ein Block der letzte, der beim Schreiben keiner war, und die Prüfung schlägt fehl.
+
+## Alte Dateien sollen lesbar bleiben
+
+Das neue Format kann Dateien aus 2.x nicht lesen. Damit mir das nicht noch einmal passiert, liegen im Repository fest gespeicherte, verschlüsselte Beispieldateien mit einem eigens erzeugten Testschlüssel. Die Tests entschlüsseln sie und vergleichen das Ergebnis mit dem Original. So fällt jede Änderung auf, die zwar in sich funktioniert, aber bereits gespeicherte Dateien unlesbar macht.
+
+JavaCrypt bleibt ein Lernprojekt. Der private Schlüssel liegt ohne Passphrase in einer Datei, und das Programm wurde nie von Fachleuten geprüft. Es ist eine Demo und kein Ersatz für ein bewährtes Werkzeug.
+
+Der Code liegt auf [GitHub](https://github.com/eskopp/JavaCrypt), eine Projektseite mit Dokumentation und Folien gibt es unter [javacrypt.erikskopp.de](https://javacrypt.erikskopp.de).
