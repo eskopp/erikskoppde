@@ -1,7 +1,7 @@
 ---
 title: 'Seminarfach und JavaCrypt'
 description: 'Ein Schulprojekt für das Abitur 2018, das ich erst 2023 hochgeladen habe, und was ich seitdem daran verändert habe.'
-pubDate: 2026-05-20
+pubDate: 2026-10-30
 tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
 draft: false
@@ -25,7 +25,7 @@ Ein altes Klassendiagramm aus dem Projekt ist erhalten geblieben und zeigt, wie 
 
 ![Klassendiagramm von JavaCrypt aus dem Jahr 2018](../../../assets/images/posts/javacrypt/klassendiagramm-2018.png)
 
-Das Diagramm zeigt die erste Fassung. Eine gemeinsame Basisklasse `RunnableBase` trägt die Befehle `RunGenKeys`, `RunEncrypt`, `RunDecrypt` und `RunCopy`, und eine Fabrik erzeugt sie aus ihrem Klassennamen.
+Das Diagramm zeigt die erste Fassung. Eine gemeinsame Basisklasse `RunnableBase` trägt die Befehle `RunGenKeys`, `RunEncrypt`, `RunDecrypt` und `RunCopy`, und eine Fabrik erzeugt sie aus ihrem Klassennamen. Das erhaltene Bild war unten abgeschnitten. Ich habe es neu gezeichnet und nichts hinzugefügt. Wo der Rest eines Kastens fehlt, steht „…“.
 
 ## Teil 2: Das Modul JavaCrypt
 
