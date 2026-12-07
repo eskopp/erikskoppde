@@ -17,6 +17,10 @@ Das Seminarfach ist ein Schulfach, in dem man über längere Zeit an einem eigen
 
 Die Arbeit selbst als Text habe ich auf meinen Platten und in meinen Sicherungen nicht wiedergefunden. Auch frühere Stände des Codes sind verloren. Im Verlauf auf GitHub ist der Code schon im ersten Commit fertig, denn ich habe damals nur das Endergebnis hochgeladen. Ein altes Klassendiagramm aus dem Projekt ist erhalten geblieben und zeigt, wie der Code früher aussah.
 
+![Klassendiagramm von JavaCrypt aus dem Jahr 2018](../../../assets/images/posts/javacrypt/klassendiagramm-2018.png)
+
+Das Diagramm zeigt die erste Fassung. Eine gemeinsame Basisklasse `RunnableBase` trägt die Befehle `RunGenKeys`, `RunEncrypt`, `RunDecrypt` und `RunCopy`, und eine Fabrik erzeugt sie aus ihrem Klassennamen.
+
 ## So funktionierte das Programm von 2018
 
 Man erzeugte ein Schlüsselpaar, verschlüsselte mit dem öffentlichen Schlüssel und entschlüsselte mit dem privaten. Alles lief über die Kommandozeile. Das Verfahren war einfach gebaut: Die Datei wurde Stück für Stück direkt mit RSA verschlüsselt, die Schlüssel lagen als gespeicherte Java-Objekte in Dateien. Für ein Schulprojekt reichte das, um das Prinzip zu zeigen. Als Werkzeug für echte Daten taugte es nicht, und das ist bis heute nicht sein Zweck.
@@ -26,6 +30,10 @@ Man erzeugte ein Schlüsselpaar, verschlüsselte mit dem öffentlichen Schlüsse
 Seit dem Upload habe ich viel daran gearbeitet, aber nicht, um aus JavaCrypt ein sicheres Werkzeug zu machen. Mich hat gereizt, was man an einem so kleinen Programm lernen kann.
 
 Ein Beispiel ist der Exitcode. Früher konnte ein Befehl eine Fehlermeldung ausgeben und trotzdem „Erfolg“ melden. Für ein Skript sah das dann so aus, als hätte alles geklappt. Heute meldet JavaCrypt Fehler auch über den Exitcode. Eine vorhandene Ausgabedatei wird nur mit `--force` ersetzt, und beim Entschlüsseln schreibt das Programm erst in eine temporäre Datei und verschiebt sie nach der Prüfung an den Zielpfad.
+
+Auch der Aufbau des Codes ist heute ein anderer. Es gibt vier Pakete: die Kommandozeile, die Verschlüsselung, die Schlüsseldateien und die Dateiverarbeitung. Nur die Kommandozeile kennt die anderen drei, sodass jedes Paket für sich gelesen und getestet werden kann. Die Befehle stehen in einer einfachen Liste, die Fabrik mit den Klassennamen ist weggefallen.
+
+![Klassendiagramm von JavaCrypt heute](../../../assets/images/posts/javacrypt/klassendiagramm-heute.png)
 
 ## Das neue Dateiformat
 
