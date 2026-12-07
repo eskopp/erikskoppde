@@ -17,6 +17,10 @@ Am 1. April 2018 war das Projekt fertig. Ein paar Wochen später stand das Abitu
 
 Das Seminarfach ist ein Schulfach, in dem man über längere Zeit an einem eigenen Thema arbeitet, eine schriftliche Arbeit schreibt und sie am Ende vor Publikum verteidigt. Bei mir gehörte zur Arbeit ein praktischer Teil: JavaCrypt.
 
+![Das Gebäude der Andreas-Gordon-Schule in Erfurt](../../../assets/images/posts/javacrypt/andreas-gordon-schule.jpg)
+
+_Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), über [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andreas-Gordon-Schule_Erfurt_2024-07-20.jpg)._
+
 Die Arbeit selbst als Text habe ich auf meinen Platten und in meinen Sicherungen nicht wiedergefunden. Auch frühere Stände des Codes sind verloren. Im Verlauf auf GitHub ist der Code schon im ersten Commit fertig, denn ich habe damals nur das Endergebnis hochgeladen.
 
 ### Der erste Entwurf
