@@ -26,7 +26,7 @@ Das Thema unserer Arbeit lautete „Kryptologie – die Lehre der Verschlüsselu
 - Mathematik und Technik
 - Geschichte
 
-Jeder von uns hat einen Teil bearbeitet. Meiner war Mathematik und Technik, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
+Jeder von uns hat einen Teil bearbeitet. Mein Schwerpunkt lag auf den mathematischen und technischen Grundlagen der Kryptografie. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
 
 ### Das Kolloquium
 
@@ -34,7 +34,7 @@ Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns 
 
 ## JavaCrypt als praktischer Eigenanteil
 
-JavaCrypt ist ein Kommandozeilenprogramm und beruht auf asymmetrischer Verschlüsselung, konkret auf RSA. Das Prinzip lässt sich mit Alice und Bob beschreiben. Bob erzeugt ein Schlüsselpaar und gibt den öffentlichen Schlüssel weiter. Alice verschlüsselt ihre Nachricht damit, entschlüsseln kann sie nur Bob mit seinem privaten Schlüssel. Die Mathematik dahinter lasse ich hier aus.
+JavaCrypt ist ein Kommandozeilenprogramm und beruht auf asymmetrischer Verschlüsselung, konkret auf RSA. Das Prinzip lässt sich mit Alice und Bob beschreiben. Bob erzeugt ein Schlüsselpaar und gibt den öffentlichen Schlüssel weiter. Alice verschlüsselt ihre Nachricht damit, entschlüsseln kann sie nur Bob mit seinem privaten Schlüssel.
 
 ![Alice verschlüsselt mit Bobs öffentlichem Schlüssel, Bob entschlüsselt mit seinem privaten Schlüssel](../../../assets/images/posts/javacrypt/rsa-alice-bob.png)
 
@@ -66,7 +66,7 @@ Der Aufbau ist einfach. Die vier Befehle sind Klassen mit einer gemeinsamen Basi
 
 Die schriftliche Arbeit hatte mit allen Teilen zusammen rund 120 Seiten. Sie und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Das Seminarfachthema steht auf meinem Abiturzeugnis, den Titel und die genaue Fragestellung der schriftlichen Arbeit kann ich deshalb hier nicht angeben.
 
-Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Datieren lässt sich das Bild nicht.
+Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Der genaue Entstehungszeitpunkt des Diagramms lässt sich heute nicht mehr bestimmen.
 
 Zeitlich lässt sich das Projekt so einordnen: Die Seminarfacharbeit wurde im Februar 2018 abgegeben, im März 2018 folgte die Vorstellung der Arbeiten, und nach Ostern, das 2018 auf den 1. April fiel, begannen in Thüringen die Abiturprüfungen. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
 
@@ -125,11 +125,7 @@ $ java -jar JavaCrypt.jar -decrypt priv.pem gekuerzt.enc gekuerzt.out
 Error: The key does not match this file, or the file is damaged
 ```
 
-## Rückblick und heutige Einordnung
-
-Zwischen dem Programm von 2018 und der heutigen Version liegen acht Jahre. JavaCrypt ist ein Lernprojekt, das aus einer schulischen Arbeit stammt und später weiterentwickelt wurde. Es ist ausdrücklich eine Demo. Die Konstruktion des Dateiformats ist mein eigener Entwurf und wurde von niemandem geprüft. Der private Schlüssel liegt ohne Passphrase in einer Datei. Es gibt keine Signatur, jeder mit dem öffentlichen Schlüssel kann also eine gültige verschlüsselte Datei erzeugen, und die Dateigröße verrät die ungefähre Größe des Klartextes. Für den Schutz echter Daten ist es nicht geeignet. Die schriftliche Seminarfacharbeit liegt mir nicht mehr vor, mit JavaCrypt ist aber ein Teil davon erhalten geblieben.
-
-Zum Schluss die Hilfe, die das Programm in Version 3.0.1 ausgibt:
+Die Hilfe, die das Programm in Version 3.0.1 ausgibt:
 
 ```text
 $ java -jar target/JavaCrypt.jar
@@ -164,3 +160,7 @@ Exit codes: 0 success, 1 wrong usage, 2 the command failed.
 ```
 
 Der Code liegt auf [GitHub](https://github.com/eskopp/JavaCrypt), die [Projektseite](https://javacrypt.erikskopp.de) enthält die Dokumentation und Folien.
+
+## Rückblick und heutige Einordnung
+
+Zwischen dem Programm von 2018 und der heutigen Version liegen acht Jahre. JavaCrypt ist ein Lernprojekt, das aus einer schulischen Arbeit stammt und später weiterentwickelt wurde. Es ist ausdrücklich eine Demo. Die Konstruktion des Dateiformats ist mein eigener Entwurf und wurde von niemandem geprüft. Der private Schlüssel liegt ohne Passphrase in einer Datei. Es gibt keine Signatur, jeder mit dem öffentlichen Schlüssel kann also eine gültige verschlüsselte Datei erzeugen, und die Dateigröße verrät die ungefähre Größe des Klartextes. Für den Schutz echter Daten ist es nicht geeignet. Die schriftliche Seminarfacharbeit liegt mir nicht mehr vor, mit JavaCrypt ist aber ein Teil davon erhalten geblieben.
