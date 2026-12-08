@@ -1,6 +1,6 @@
 ---
 title: 'JavaCrypt – Was von meiner Seminarfacharbeit geblieben ist'
-description: 'Von meiner Seminarfacharbeit 2018 sind der Code, den ich 2023 auf GitHub veröffentlicht habe, und ein altes Klassendiagramm erhalten. Ein Rückblick auf JavaCrypt und seine Weiterentwicklung seit 2026.'
+description: 'Ein Rückblick auf meine Seminarfacharbeit über Kryptologie aus dem Jahr 2018 und die Geschichte des daraus entstandenen Java-Projekts JavaCrypt.'
 pubDate: 2026-12-08
 tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
