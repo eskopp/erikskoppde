@@ -30,7 +30,7 @@ Jeder von uns hat einen Teil bearbeitet. Mein Schwerpunkt lag auf den mathematis
 
 ### Das Kolloquium
 
-Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns musste mindestens fünf und höchstens zehn Minuten sprechen. Zur Einführung gab es ein Rollenspiel: eine Polizeiszene, in der ein Computer durchsucht wird. Danach ging jeder seinen Teil durch, mit zwei bis drei Thesen pro Vortragendem. Ich habe etwa sieben Minuten gebraucht und dabei viel über das RSA-Schema und über dessen Grundlage, den Satz von Fermat, gesprochen. Danach folgte eine Fragerunde. Für mich war die Situation auch deshalb schwer, weil mein [Autismus](/posts/autismus_diagnose/) damals noch nicht diagnostiziert war. Meine Seminarfachleistung wurde am Ende mit 1,8 bewertet.
+Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns musste mindestens fünf und höchstens zehn Minuten sprechen. Zur Einführung gab es ein Rollenspiel: eine Polizeiszene, in der ein Computer durchsucht wird. Danach ging jeder seinen Teil durch, mit zwei bis drei Thesen pro Vortragendem. Ich habe etwa sieben Minuten gebraucht und dabei viel über das RSA-Schema und über dessen Grundlage, den Satz von Fermat, gesprochen. Danach folgte eine Fragerunde. Meine Seminarfachleistung wurde am Ende mit 1,8 bewertet.
 
 ## JavaCrypt als praktischer Eigenanteil
 
