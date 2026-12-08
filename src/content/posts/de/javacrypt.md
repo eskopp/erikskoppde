@@ -37,11 +37,11 @@ Der Aufbau ist einfach. Die vier Befehle sind Klassen mit einer gemeinsamen Basi
 
 ## Was von der Seminarfacharbeit geblieben ist
 
-Die schriftliche Arbeit hatte mit allen Teilen zusammen rund 120 Seiten. Sie und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Den Titel und die genaue Fragestellung der schriftlichen Arbeit kann ich deshalb hier nicht angeben.
+Die schriftliche Arbeit hatte mit allen Teilen zusammen rund 120 Seiten. Sie und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Das Seminarfachthema steht auf meinem Abiturzeugnis, den Titel und die genaue Fragestellung der schriftlichen Arbeit kann ich deshalb hier nicht angeben.
 
 Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Datieren lässt sich das Bild nicht.
 
-Zeitlich lässt sich das Projekt so einordnen: Die Seminarfacharbeit wurde im Februar 2018 abgegeben, im März 2018 folgte die Vorstellung der Arbeiten, und ab Ostern, dem 1. April 2018, begannen in Thüringen die Abiturprüfungen. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
+Zeitlich lässt sich das Projekt so einordnen: Die Seminarfacharbeit wurde im Februar 2018 abgegeben, im März 2018 folgte die Vorstellung der Arbeiten, und nach Ostern, das 2018 auf den 1. April fiel, begannen in Thüringen die Abiturprüfungen. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
 
 ## Die Veröffentlichung auf GitHub im Jahr 2023
 
