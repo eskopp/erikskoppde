@@ -21,6 +21,16 @@ _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creati
 
 Die schriftliche Arbeit habe ich nicht wiedergefunden, auch keine früheren Stände des Codes. Auf GitHub ist deshalb schon der erste Commit das fertige Programm. Ich habe damals nur den letzten Stand hochgeladen.
 
+## Das Prinzip: Alice schickt Bob etwas
+
+Alice will Bob eine geheime Nachricht schicken. Früher mussten beide dafür denselben Schlüssel kennen, und den mussten sie vorher irgendwie sicher austauschen. Das ist das Problem. RSA löst es mit zwei Schlüsseln.
+
+Bob erzeugt ein Schlüsselpaar. Den öffentlichen Schlüssel kann er jedem geben, er ist wie ein offenes Vorhängeschloss. Den privaten Schlüssel behält Bob für sich. Alice nimmt das offene Schloss, sperrt ihre Nachricht damit ein und schickt sie los. Aufmachen kann das Schloss nur Bob mit seinem privaten Schlüssel. Auch Alice kann es nicht mehr öffnen, und jeder, der unterwegs mitliest, auch nicht.
+
+Dass das funktioniert, liegt an einer Eigenschaft von Primzahlen. Zwei sehr große Primzahlen zu multiplizieren ist leicht. Aus dem Ergebnis wieder die beiden Primzahlen zu finden, ist bei sehr großen Zahlen praktisch nicht zu schaffen. Das Ergebnis steckt im öffentlichen Schlüssel, die beiden Primzahlen stecken im privaten.
+
+In JavaCrypt spielt man alle Rollen selbst: Mit `-genkeys` erzeugt man Bobs Schlüsselpaar, mit `-encrypt` und dem öffentlichen Schlüssel verschlüsselt Alice, und mit `-decrypt` und dem privaten Schlüssel liest Bob die Nachricht wieder.
+
 ## Das Programm von 2018
 
 JavaCrypt läuft in der Kommandozeile. Man erzeugt ein Schlüsselpaar, verschlüsselt mit dem öffentlichen Schlüssel und entschlüsselt mit dem privaten. Das war einfach gebaut: Die Datei wurde Stück für Stück direkt mit RSA verschlüsselt, und die Schlüssel lagen als gespeicherte Java-Objekte in Dateien. Für eine Schularbeit reichte das, um das Prinzip zu zeigen.
