@@ -23,6 +23,12 @@ _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creati
 
 Die Arbeit selbst als Text habe ich auf meinen Platten und in meinen Sicherungen nicht wiedergefunden. Auch frühere Stände des Codes sind verloren. Im Verlauf auf GitHub ist der Code schon im ersten Commit fertig, denn ich habe damals nur das Endergebnis hochgeladen.
 
+### Ein Fund im Schularchiv
+
+Beim Suchen nach der Arbeit habe ich etwas anderes gefunden. In meiner Sammlung aus dem Informatikunterricht liegt ein kleines Schulprojekt aus dem 13. Jahrgang: eine grafische Oberfläche, die ein Verschlüsselungsprogramm bedienen soll, weil es „effektiv, doch schwer einzusetzen“ sei. Das Lastenheft dazu trägt das Datum 6. März 2018, abgegeben werden sollte zwei Tage später um 8 Uhr morgens.
+
+Die Oberfläche selbst verschlüsselt nichts. Sie startet im Hintergrund `java -jar RSA.jar` und reicht die Befehle weiter: `-genkeys`, `-encrypt` und `-decrypt`. Es sind dieselben Befehle wie in JavaCrypt, und die Schlüsseldateien, die dabei entstanden, sind gespeicherte Java-Objekte. Das Programm hieß damals also noch schlicht `RSA.jar`, und es gab es schon vor dem 6. März 2018. Die Datei selbst ist nicht mehr erhalten, nur dieser Aufrufer. Es ist die einzige Spur aus dieser Zeit, die ich gefunden habe, und sie passt zu dem, was ich über 2018 erzähle.
+
 ### Der erste Entwurf
 
 Ein altes Klassendiagramm aus dem Projekt ist erhalten geblieben und zeigt, wie der Code früher aussah.
