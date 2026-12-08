@@ -19,7 +19,9 @@ In Thüringen soll das Seminarfach auf das wissenschaftliche Arbeiten an einer H
 
 _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), über [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andreas-Gordon-Schule_Erfurt_2024-07-20.jpg)._
 
-Unsere Arbeit behandelte die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet: Gesellschaft und Recht, Sicherheit, Mathematik und Technik sowie Geschichte. Jeder von uns hat einen Teil bearbeitet, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet.
+Das Thema unserer Arbeit lautete „Kryptologie – die Lehre der Verschlüsselung“, es ging um die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet: Gesellschaft und Recht, Sicherheit, Mathematik und Technik sowie Geschichte. Jeder von uns hat einen Teil bearbeitet. Meiner war Mathematik und Technik, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
+
+Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns musste mindestens fünf und höchstens zehn Minuten sprechen. Zur Einführung gab es ein Rollenspiel: eine Polizeiszene, in der ein Computer durchsucht wird. Danach ging jeder seinen Teil durch, mit zwei bis drei Thesen pro Vortragendem. Ich habe etwa sieben Minuten gebraucht und dabei viel über das RSA-Schema und über dessen Grundlage, den Satz von Fermat, gesprochen. Interessiert hat das damals aus meiner Sicht niemanden. In der anschließenden Fragerunde waren die Fragen ziemlich weltfremd. Für mich war die Situation auch deshalb schwer, weil mein Autismus damals noch nicht diagnostiziert war. Meine Seminarfachleistung wurde am Ende mit 1,8 bewertet.
 
 ## JavaCrypt als praktischer Eigenanteil
 
@@ -35,7 +37,7 @@ Der Aufbau ist einfach. Die vier Befehle sind Klassen mit einer gemeinsamen Basi
 
 ## Was von der Seminarfacharbeit geblieben ist
 
-Die schriftliche Arbeit und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Titel und Fragestellung der Arbeit kann ich deshalb hier nicht angeben.
+Die schriftliche Arbeit hatte mit allen Teilen zusammen rund 120 Seiten. Sie und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Den Titel und die genaue Fragestellung der schriftlichen Arbeit kann ich deshalb hier nicht angeben.
 
 Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Datieren lässt sich das Bild nicht.
 
