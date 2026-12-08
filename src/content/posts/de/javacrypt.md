@@ -31,6 +31,15 @@ JavaCrypt ist ein Kommandozeilenprogramm und beruht auf asymmetrischer Verschlü
 
 Das Programm kennt vier Befehle: `-genkeys` erzeugt ein Schlüsselpaar, `-encrypt` verschlüsselt eine Datei mit dem öffentlichen Schlüssel, `-decrypt` entschlüsselt sie mit dem privaten, und `-copy` kopiert eine Datei unverändert. Die Schlüssel haben 1024 Bit und liegen als serialisierte Java-Objekte vor. Verschlüsselt wird direkt mit RSA, ohne ein Hybridverfahren. Deshalb nimmt `-encrypt` im veröffentlichten Stand nur Dateien bis 117 Bytes an: Das ist ein RSA-Block bei 1024 Bit abzüglich des Paddings. Längere Dateien bricht das Programm mit einer Fehlermeldung ab. Ich habe das erst im Oktober 2026 behoben.
 
+Das war die Ausgabe, mit Exitcode 0:
+
+```text
+$ java javacrypt.MyCryptMain -encrypt pub.key big.bin big.enc
+EXCEPTION: run : Data must not be longer than 117 bytes
+Number of bytes transferred: 0
+End of the program.
+```
+
 Der Aufbau ist einfach. Die vier Befehle sind Klassen mit einer gemeinsamen Basisklasse, und eine Fabrik erzeugt sie anhand ihres Klassennamens. Das zeigt das erhaltene Klassendiagramm. Das Bild war unten abgeschnitten, ich habe es neu gezeichnet und nichts hinzugefügt. Wo der Rest eines Kastens fehlt, steht „…“.
 
 ![Klassendiagramm von JavaCrypt aus dem Jahr 2018](../../../assets/images/posts/javacrypt/klassendiagramm-2018.png)
@@ -76,8 +85,64 @@ Der Code besteht heute aus vier Paketen für Kommandozeile, Verschlüsselung, Sc
 
 Version 3 liest keine Dateien, die mit Version 2 verschlüsselt wurden. Dafür bleibt [Version 2.1.0](https://github.com/eskopp/JavaCrypt/releases/tag/v2.1.0) verfügbar. Damit spätere Versionen Dateien von Version 3 lesen können, liegen im Repository Beispieldateien, die die Tests bei jedem Lauf entschlüsseln und mit dem Original vergleichen.
 
+So sieht JavaCrypt 3.0.1 heute aus. Das Beispiel verschlüsselt eine Datei mit 200.000 Bytes, verweigert das Überschreiben und erkennt eine Datei, die genau an einer Blockgrenze gekürzt wurde. Die Pfade sind gekürzt. Beide Fehler beenden das Programm mit Exitcode 2, und es bleibt keine Ausgabedatei zurück.
+
+```text
+$ java -jar JavaCrypt.jar -genkeys priv.pem pub.pem
+Generated a 3072-bit RSA key pair.
+  Private key: ~/jc/priv.pem  (keep this secret)
+  Public key:  ~/jc/pub.pem
+
+$ java -jar JavaCrypt.jar -encrypt pub.pem daten.bin daten.enc
+Encrypted daten.bin -> daten.enc (200000 bytes in, 200468 bytes out)
+
+$ java -jar JavaCrypt.jar -decrypt priv.pem daten.enc daten.out
+Decrypted daten.enc -> daten.out (200468 bytes in, 200000 bytes out)
+
+$ java -jar JavaCrypt.jar -encrypt pub.pem daten.bin daten.enc
+Error: daten.enc already exists, use -f to overwrite it
+
+$ head -c 65956 daten.enc > gekuerzt.enc
+$ java -jar JavaCrypt.jar -decrypt priv.pem gekuerzt.enc gekuerzt.out
+Error: The key does not match this file, or the file is damaged
+```
+
 ## Rückblick und heutige Einordnung
 
 JavaCrypt ist ein Lernprojekt, das aus einer schulischen Arbeit stammt und später weiterentwickelt wurde. Es ist ausdrücklich eine Demo. Die Konstruktion des Dateiformats ist mein eigener Entwurf und wurde von niemandem geprüft. Der private Schlüssel liegt ohne Passphrase in einer Datei. Es gibt keine Signatur, jeder mit dem öffentlichen Schlüssel kann also eine gültige verschlüsselte Datei erzeugen, und die Dateigröße verrät die ungefähre Größe des Klartextes. Für den Schutz echter Daten ist es nicht geeignet.
+
+Zum Schluss die Hilfe, die das Programm in Version 3.0.1 ausgibt:
+
+```text
+$ java -jar target/JavaCrypt.jar
+JavaCrypt - encrypts files with AES-GCM and RSA. A demo, not a secure tool.
+
+Usage:
+  java -jar JavaCrypt.jar <command> [arguments]
+
+Commands:
+  -genkeys [priv_keyfile] [pub_keyfile]    Generate an RSA key pair
+  -encrypt [pub_keyfile] [ifile] [ofile]   Encrypt a file with a public key
+  -decrypt [priv_keyfile] [ifile] [ofile]  Decrypt a file with a private key
+  -copy [ifile] [ofile]                    Copy a file without encryption
+
+Options:
+  -f, --force                              Overwrite existing files, the default is to stop
+  -h, --help                               Show this help
+  --version                                Show the version
+
+Arguments you leave out fall back to these file names:
+  -genkeys  priv.key pub.key
+  -encrypt  pub.key encr_inp.dat encr_outp.dat
+  -decrypt  priv.key decrypt_inp.dat decrypt_outp.dat
+  -copy     copy_inp.dat copy_outp.dat
+
+Example:
+  java -jar JavaCrypt.jar -genkeys priv.key pub.key
+  java -jar JavaCrypt.jar -encrypt pub.key secret.txt secret.enc
+  java -jar JavaCrypt.jar -decrypt priv.key secret.enc secret.txt
+
+Exit codes: 0 success, 1 wrong usage, 2 the command failed.
+```
 
 Der Code liegt auf [GitHub](https://github.com/eskopp/JavaCrypt), die [Projektseite](https://javacrypt.erikskopp.de) enthält die Dokumentation und Folien.
