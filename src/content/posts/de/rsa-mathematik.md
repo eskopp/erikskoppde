@@ -18,7 +18,7 @@ Bobs Schlüsselpaar entsteht in vier Schritten. Mit $\bmod$ ist der Rest einer D
 
 1. Bob wählt zwei große Primzahlen $p$ und $q$ und berechnet $n = p \cdot q$.
 2. Er berechnet $\varphi = (p-1)(q-1)$. Diese Zahl gibt an, wie viele Zahlen kleiner als $n$ zu $n$ teilerfremd sind.
-3. Er wählt eine Zahl $e$, die zu $\varphi$ teilerfremd ist.
+3. Er wählt eine Zahl $e$ mit $1 < e < \varphi$, die zu $\varphi$ teilerfremd ist.
 4. Er berechnet die Zahl $d$ mit
 
 $$
@@ -31,9 +31,9 @@ $$
 c = m^e \bmod n \qquad\qquad m = c^d \bmod n
 $$
 
-Dass hinten wieder $m$ herauskommt, folgt aus einem Satz von Euler. Wer $n$ kennt, aber nicht $p$ und $q$, kann $\varphi$ und damit $d$ nicht berechnen. Dafür müsste er $n$ in seine Primfaktoren zerlegen.
+Dass hinten wieder $m$ herauskommt, folgt aus dem kleinen Satz von Fermat, angewendet auf $p$ und $q$. Aus $n$ und $\varphi$ lassen sich $p$ und $q$ direkt berechnen. Wer $\varphi$ und damit $d$ bestimmen will, muss $n$ also in seine Primfaktoren zerlegen. Für sehr große $n$ ist das nach heutigem Kenntnisstand nicht effizient möglich.
 
-Ein Beispiel mit kleinen Zahlen: Bob wählt $p = 61$ und $q = 53$. Daraus folgen $n = 3233$ und $\varphi = 60 \cdot 52 = 3120$. Mit $e = 17$ ergibt sich $d = 2753$, denn $17 \cdot 2753 = 46801 = 15 \cdot 3120 + 1$. Alice verschlüsselt $m = 65$ und erhält
+Ein Beispiel mit kleinen Zahlen: Bob wählt $p = 61$ und $q = 53$. Daraus folgen $n = 3233$ und $\varphi = 60 \cdot 52 = 3120$. Mit $e = 17$ ergibt sich $d = 2753$, denn $17 \cdot 2753 = 46801 = 15 \cdot 3120 + 1$. Alice verschlüsselt $m = 65$ (es gilt $m < n$) und erhält
 
 $$
 c = 65^{17} \bmod 3233 = 2790
@@ -41,4 +41,4 @@ $$
 
 Bob rechnet $2790^{2753} \bmod 3233$ und bekommt wieder $65$.
 
-Echte Schlüssel sind viel größer. JavaCrypt nimmt standardmäßig eine Zahl $n$ mit 3072 Bit, das sind rund 900 Dezimalstellen. Außerdem füllt es die Nachricht vor dem Verschlüsseln nach einem festen Verfahren auf (OAEP), damit gleiche Nachrichten nicht den gleichen Geheimtext ergeben. Weil $m < n$ gelten muss, kann RSA nur kurze Stücke verschlüsseln. Das ist der Grund, warum das neue Dateiformat unten zusätzlich AES benutzt.
+Echte Schlüssel sind viel größer. JavaCrypt nimmt standardmäßig eine Zahl $n$ mit 3072 Bit, das sind rund 925 Dezimalstellen. Außerdem füllt es die Nachricht vor dem Verschlüsseln nach einem festen Verfahren auf (OAEP), damit gleiche Nachrichten nicht den gleichen Geheimtext ergeben. Weil $m < n$ gelten muss, kann RSA nur kurze Stücke verschlüsseln. Das ist der Grund, warum JavaCrypt in seinem Dateiformat zusätzlich AES benutzt.
