@@ -1,7 +1,7 @@
 ---
 title: 'JavaCrypt – Was von meiner Seminarfacharbeit geblieben ist'
 description: 'Von meiner Seminarfacharbeit 2018 sind der Code, den ich 2023 auf GitHub veröffentlicht habe, und ein altes Klassendiagramm erhalten. Ein Rückblick auf JavaCrypt und seine Weiterentwicklung seit 2026.'
-pubDate: 2026-10-30
+pubDate: 2026-12-08
 tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
 draft: false
@@ -19,7 +19,9 @@ In Thüringen soll das Seminarfach auf das wissenschaftliche Arbeiten an einer H
 
 _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), über [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andreas-Gordon-Schule_Erfurt_2024-07-20.jpg)._
 
-Unsere Arbeit behandelte die Grundlagen der Kryptografie. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet.
+Das Thema unserer Arbeit lautete „Kryptologie – die Lehre der Verschlüsselung“, es ging um die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet: Gesellschaft und Recht, Sicherheit, Mathematik und Technik sowie Geschichte. Jeder von uns hat einen Teil bearbeitet. Meiner war Mathematik und Technik, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
+
+Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns musste mindestens fünf und höchstens zehn Minuten sprechen. Zur Einführung gab es ein Rollenspiel: eine Polizeiszene, in der ein Computer durchsucht wird. Danach ging jeder seinen Teil durch, mit zwei bis drei Thesen pro Vortragendem. Ich habe etwa sieben Minuten gebraucht und dabei viel über das RSA-Schema und über dessen Grundlage, den Satz von Fermat, gesprochen. Danach folgte eine Fragerunde. Für mich war die Situation auch deshalb schwer, weil mein Autismus damals noch nicht diagnostiziert war. Meine Seminarfachleistung wurde am Ende mit 1,8 bewertet.
 
 ## JavaCrypt als praktischer Eigenanteil
 
@@ -35,11 +37,11 @@ Der Aufbau ist einfach. Die vier Befehle sind Klassen mit einer gemeinsamen Basi
 
 ## Was von der Seminarfacharbeit geblieben ist
 
-Die schriftliche Arbeit und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Titel und Fragestellung der Arbeit kann ich deshalb hier nicht angeben.
+Die schriftliche Arbeit hatte mit allen Teilen zusammen rund 120 Seiten. Sie und frühere Entwicklungsstände habe ich bisher nicht wiedergefunden. Den Titel und die genaue Fragestellung der schriftlichen Arbeit kann ich deshalb hier nicht angeben.
 
 Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Datieren lässt sich das Bild nicht.
 
-Als Fertigstellung des Projekts nenne ich den 1. April 2018. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
+Zeitlich lässt sich das Projekt so einordnen: Die Seminarfacharbeit wurde im Februar 2018 abgegeben, im März 2018 folgte die Vorstellung der Arbeiten, und ab Ostern, dem 1. April 2018, begannen in Thüringen die Abiturprüfungen. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
 
 ## Die Veröffentlichung auf GitHub im Jahr 2023
 
