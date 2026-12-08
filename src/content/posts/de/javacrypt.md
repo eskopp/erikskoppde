@@ -27,7 +27,7 @@ Die Arbeit selbst als Text habe ich auf meinen Platten und in meinen Sicherungen
 
 Beim Suchen nach der Arbeit habe ich etwas anderes gefunden. In meiner Sammlung aus dem Informatikunterricht liegt ein kleines Schulprojekt aus dem 13. Jahrgang: eine grafische Oberfläche, die ein Verschlüsselungsprogramm bedienen soll, weil es „effektiv, doch schwer einzusetzen“ sei. Das Lastenheft dazu trägt das Datum 6. März 2018, abgegeben werden sollte zwei Tage später um 8 Uhr morgens.
 
-Die Oberfläche selbst verschlüsselt nichts. Sie startet im Hintergrund `java -jar RSA.jar` und reicht die Befehle weiter: `-genkeys`, `-encrypt` und `-decrypt`. Es sind dieselben Befehle wie in JavaCrypt, und die Schlüsseldateien, die dabei entstanden, sind gespeicherte Java-Objekte. Das Programm hieß damals also noch schlicht `RSA.jar`, und es gab es schon vor dem 6. März 2018. Die Datei selbst ist nicht mehr erhalten, nur dieser Aufrufer. Es ist die einzige Spur aus dieser Zeit, die ich gefunden habe, und sie passt zu dem, was ich über 2018 erzähle.
+JavaCrypt selbst hatte nie eine Oberfläche, es blieb ein reines Kommandozeilenprogramm. Die Oberfläche war ein eigenes Schulprojekt, das darum herum gebaut wurde, und sie verschlüsselt selbst nichts. Sie startet im Hintergrund `java -jar RSA.jar` und reicht die Befehle weiter: `-genkeys`, `-encrypt` und `-decrypt`. Es sind dieselben Befehle wie in JavaCrypt, und die Schlüsseldateien, die dabei entstanden, sind gespeicherte Java-Objekte. Das Programm hieß damals also noch schlicht `RSA.jar`, und es gab es schon vor dem 6. März 2018. Die Datei selbst ist nicht mehr erhalten, nur dieser Aufrufer. Es ist die einzige Spur aus dieser Zeit, die ich gefunden habe, und sie passt zu dem, was ich über 2018 erzähle.
 
 ### Der erste Entwurf
 
