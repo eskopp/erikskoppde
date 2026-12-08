@@ -6,14 +6,14 @@ tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
 draft: false
 heroImage: ../../../assets/images/posts/javacrypt/titelbild.png
-heroImageAlt: 'Terminalsitzung mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln, Dateikopf mit der Kennung JCRYPT und Entschlüsseln'
+heroImageAlt: 'Terminal mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln und der Dateikopf mit der Kennung JCRYPT'
 ---
 
 Im November 2023 habe ich ein Programm auf GitHub hochgeladen, das fünf Jahre alt war. Es lag seit 2018 auf meinen Festplatten. Am 1. April 2018 war es fertig, im selben Jahr habe ich Abitur gemacht. Das Programm heißt JavaCrypt, verschlüsselt Dateien und gehörte zu meiner Seminarfacharbeit.
 
 ## Das Seminarfach
 
-Im Seminarfach arbeitet man lange an einem eigenen Thema, schreibt eine Arbeit dazu und verteidigt sie am Ende vor Publikum. Bei mir gehörte ein Programm dazu: JavaCrypt.
+In Thüringen soll die Seminarfacharbeit Schülerinnen und Schüler der gymnasialen Oberstufe auf das wissenschaftliche Arbeiten an einer Hochschule vorbereiten. Anders als bei einer normalen Facharbeit reicht es nicht, sich Wissen zu einem Thema anzueignen. Man bearbeitet selbstständig eine wissenschaftliche Fragestellung, schreibt eine Arbeit dazu und verteidigt sie am Ende vor Publikum. Bei mir gehörte ein Programm dazu: JavaCrypt.
 
 ![Das Gebäude der Andreas-Gordon-Schule in Erfurt](../../../assets/images/posts/javacrypt/andreas-gordon-schule.jpg)
 
