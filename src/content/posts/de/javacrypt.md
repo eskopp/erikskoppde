@@ -5,16 +5,15 @@ pubDate: 2026-10-30
 tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
 draft: false
-mermaid: true
 heroImage: ../../../assets/images/posts/javacrypt/titelbild.png
-heroImageAlt: 'Terminalsitzung mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln, Dateikopf mit der Kennung JCRYPT und Entschlüsseln'
+heroImageAlt: 'Terminal mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln und der Dateikopf mit der Kennung JCRYPT'
 ---
 
 Im November 2023 habe ich ein Programm auf GitHub hochgeladen, das fünf Jahre alt war. Es lag seit 2018 auf meinen Festplatten. Am 1. April 2018 war es fertig, im selben Jahr habe ich Abitur gemacht. Das Programm heißt JavaCrypt, verschlüsselt Dateien und gehörte zu meiner Seminarfacharbeit.
 
 ## Das Seminarfach
 
-Im Seminarfach arbeitet man lange an einem eigenen Thema, schreibt eine Arbeit dazu und verteidigt sie am Ende vor Publikum. Bei mir gehörte ein Programm dazu: JavaCrypt.
+In Thüringen soll die Seminarfacharbeit Schülerinnen und Schüler der gymnasialen Oberstufe auf das wissenschaftliche Arbeiten an einer Hochschule vorbereiten. Anders als bei einer normalen Facharbeit reicht es nicht, sich Wissen zu einem Thema anzueignen. Man bearbeitet selbstständig eine wissenschaftliche Fragestellung, schreibt eine Arbeit dazu und verteidigt sie am Ende vor Publikum. Bei mir gehörte ein Programm dazu: JavaCrypt.
 
 ![Das Gebäude der Andreas-Gordon-Schule in Erfurt](../../../assets/images/posts/javacrypt/andreas-gordon-schule.jpg)
 
@@ -28,19 +27,40 @@ Alice will Bob eine geheime Nachricht schicken. Früher mussten beide dafür den
 
 Bob erzeugt ein Schlüsselpaar. Den öffentlichen Schlüssel kann er jedem geben, er ist wie ein offenes Vorhängeschloss. Den privaten Schlüssel behält Bob für sich. Alice nimmt das offene Schloss, sperrt ihre Nachricht damit ein und schickt sie los. Aufmachen kann das Schloss nur Bob mit seinem privaten Schlüssel. Auch Alice kann es nicht mehr öffnen, und jeder, der unterwegs mitliest, auch nicht.
 
-```mermaid
-%%{init: {"sequence": {"mirrorActors": false, "actorMargin": 160, "messageMargin": 45}}}%%
-sequenceDiagram
-    participant A as Alice
-    participant B as Bob
-    B->>B: 1. erzeugt Schlüsselpaar
-    B->>A: 2. öffentlicher Schlüssel (das offene Schloss)
-    A->>A: 3. verschlüsselt mit dem öffentlichen Schlüssel
-    A->>B: 4. Geheimtext (Mitleser sehen nur diesen)
-    B->>B: 5. entschlüsselt mit dem privaten Schlüssel
-```
+![Alice verschlüsselt mit Bobs öffentlichem Schlüssel, Bob entschlüsselt mit seinem privaten Schlüssel](../../../assets/images/posts/javacrypt/rsa-alice-bob.png)
 
 Dass das funktioniert, liegt an einer Eigenschaft von Primzahlen. Zwei sehr große Primzahlen zu multiplizieren ist leicht. Aus dem Ergebnis wieder die beiden Primzahlen zu finden, ist bei sehr großen Zahlen praktisch nicht zu schaffen. Das Ergebnis steckt im öffentlichen Schlüssel, die beiden Primzahlen stecken im privaten.
+
+### Die Mathematik dahinter
+
+Bobs Schlüsselpaar entsteht in vier Schritten. Mit $\bmod$ ist der Rest einer Division gemeint, zum Beispiel $17 \bmod 5 = 2$.
+
+1. Bob wählt zwei große Primzahlen $p$ und $q$ und berechnet $n = p \cdot q$.
+2. Er berechnet $\varphi = (p-1)(q-1)$. Diese Zahl gibt an, wie viele Zahlen kleiner als $n$ zu $n$ teilerfremd sind.
+3. Er wählt eine Zahl $e$, die zu $\varphi$ teilerfremd ist.
+4. Er berechnet die Zahl $d$ mit
+
+$$
+e \cdot d \equiv 1 \pmod{\varphi}
+$$
+
+Der öffentliche Schlüssel besteht aus $n$ und $e$, der private aus $d$. Die Nachricht ist eine Zahl $m$ mit $m < n$. Alice verschlüsselt sie zum Geheimtext $c$, und Bob macht das mit seinem privaten Schlüssel wieder rückgängig:
+
+$$
+c = m^e \bmod n \qquad\qquad m = c^d \bmod n
+$$
+
+Dass hinten wieder $m$ herauskommt, folgt aus einem Satz von Euler. Wer $n$ kennt, aber nicht $p$ und $q$, kann $\varphi$ und damit $d$ nicht berechnen. Dafür müsste er $n$ in seine Primfaktoren zerlegen.
+
+Ein Beispiel mit kleinen Zahlen: Bob wählt $p = 61$ und $q = 53$. Daraus folgen $n = 3233$ und $\varphi = 60 \cdot 52 = 3120$. Mit $e = 17$ ergibt sich $d = 2753$, denn $17 \cdot 2753 = 46801 = 15 \cdot 3120 + 1$. Alice verschlüsselt $m = 65$ und erhält
+
+$$
+c = 65^{17} \bmod 3233 = 2790
+$$
+
+Bob rechnet $2790^{2753} \bmod 3233$ und bekommt wieder $65$.
+
+Echte Schlüssel sind viel größer. JavaCrypt nimmt standardmäßig eine Zahl $n$ mit 3072 Bit, das sind rund 900 Dezimalstellen. Außerdem füllt es die Nachricht vor dem Verschlüsseln nach einem festen Verfahren auf (OAEP), damit gleiche Nachrichten nicht den gleichen Geheimtext ergeben. Weil $m < n$ gelten muss, kann RSA nur kurze Stücke verschlüsseln. Das ist der Grund, warum das neue Dateiformat unten zusätzlich AES benutzt.
 
 In JavaCrypt spielt man alle Rollen selbst: Mit `-genkeys` erzeugt man Bobs Schlüsselpaar, mit `-encrypt` und dem öffentlichen Schlüssel verschlüsselt Alice, und mit `-decrypt` und dem privaten Schlüssel liest Bob die Nachricht wieder.
 
