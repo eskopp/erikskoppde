@@ -9,17 +9,26 @@ heroImage: ../../../assets/images/posts/javacrypt/titelbild.png
 heroImageAlt: 'Terminal mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln und der Dateikopf mit der Kennung JCRYPT'
 ---
 
-2018 habe ich an der Andreas-Gordon-Schule in Erfurt Abitur gemacht. Zu unserer Seminarfacharbeit gehörte ein Java-Programm zum Verschlüsseln von Dateien: JavaCrypt. Die schriftliche Arbeit habe ich bisher nicht wiedergefunden, das Programm existiert noch. Dieser Artikel beschreibt, was davon erhalten ist und wie sich JavaCrypt seitdem entwickelt hat.
+2018 habe ich an der Andreas-Gordon-Schule in Erfurt Abitur gemacht. Zu unserer Seminarfacharbeit gehörte ein Java-Programm zum Verschlüsseln von Dateien: JavaCrypt. Die schriftliche Arbeit habe ich bisher nicht wiedergefunden, das Programm existiert noch. Im November 2023 habe ich es auf GitHub veröffentlicht und 2026 wieder aufgegriffen. Dieser Artikel beschreibt, was erhalten ist und wie sich JavaCrypt seitdem entwickelt hat.
 
 ## Die Seminarfacharbeit 2018
 
-In Thüringen soll das Seminarfach auf das wissenschaftliche Arbeiten an einer Hochschule vorbereiten. Anders als bei einer klassischen Facharbeit reicht es nicht, sich Wissen zu einem Thema anzueignen. Eine Gruppe bearbeitet selbstständig eine wissenschaftliche Fragestellung, legt eine schriftliche Arbeit vor und verteidigt sie in einem Kolloquium. Geregelt ist das in § 78 der [Thüringer Schulordnung](https://www.landesrecht.thueringen.de/bsth/document/jlr-NNLTH0000384E), das Landesinstitut ThILLM beschreibt den Ablauf in seinem [Heft 198](https://db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00057096/198%20WissArbeiten.pdf).
+In Thüringen soll das Seminarfach auf das wissenschaftliche Arbeiten an einer Hochschule vorbereiten. Anders als bei einer klassischen Facharbeit reicht es nicht, sich Wissen zu einem Thema anzueignen. Eine Gruppe bearbeitet selbstständig eine wissenschaftliche Fragestellung, legt eine schriftliche Arbeit vor und verteidigt sie in einem Kolloquium. Geregelt ist das in § 78 der [Thüringer Schulordnung](https://www.landesrecht.thueringen.de/bsth/document/jlr-NNLTH0000384E), das Thüringer Institut für Lehrerfortbildung, Lehrplanentwicklung und Medien (ThILLM) beschreibt den Ablauf in seinem [Heft 198](https://db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00057096/198%20WissArbeiten.pdf).
 
 ![Das Gebäude der Andreas-Gordon-Schule in Erfurt](../../../assets/images/posts/javacrypt/andreas-gordon-schule.jpg)
 
 _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), über [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andreas-Gordon-Schule_Erfurt_2024-07-20.jpg)._
 
-Das Thema unserer Arbeit lautete „Kryptologie – die Lehre der Verschlüsselung“, es ging um die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet: Gesellschaft und Recht, Sicherheit, Mathematik und Technik sowie Geschichte. Jeder von uns hat einen Teil bearbeitet. Meiner war Mathematik und Technik, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
+Das Thema unserer Arbeit lautete „Kryptologie – die Lehre der Verschlüsselung“, es ging um die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet:
+
+- Gesellschaft und Recht
+- Sicherheit
+- Mathematik und Technik
+- Geschichte
+
+Jeder von uns hat einen Teil bearbeitet. Meiner war Mathematik und Technik, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet. Neben JavaCrypt habe ich noch ein paar kleine Java-Programme zu MD5 und Brute Force geschrieben.
+
+### Das Kolloquium
 
 Das Kolloquium im März 2018 ist mir als schwierig in Erinnerung. Jeder von uns musste mindestens fünf und höchstens zehn Minuten sprechen. Zur Einführung gab es ein Rollenspiel: eine Polizeiszene, in der ein Computer durchsucht wird. Danach ging jeder seinen Teil durch, mit zwei bis drei Thesen pro Vortragendem. Ich habe etwa sieben Minuten gebraucht und dabei viel über das RSA-Schema und über dessen Grundlage, den Satz von Fermat, gesprochen. Danach folgte eine Fragerunde. Für mich war die Situation auch deshalb schwer, weil mein [Autismus](/posts/autismus_diagnose/) damals noch nicht diagnostiziert war. Meine Seminarfachleistung wurde am Ende mit 1,8 bewertet.
 
@@ -29,9 +38,18 @@ JavaCrypt ist ein Kommandozeilenprogramm und beruht auf asymmetrischer Verschlü
 
 ![Alice verschlüsselt mit Bobs öffentlichem Schlüssel, Bob entschlüsselt mit seinem privaten Schlüssel](../../../assets/images/posts/javacrypt/rsa-alice-bob.png)
 
-Das Programm kennt vier Befehle: `-genkeys` erzeugt ein Schlüsselpaar, `-encrypt` verschlüsselt eine Datei mit dem öffentlichen Schlüssel, `-decrypt` entschlüsselt sie mit dem privaten, und `-copy` kopiert eine Datei unverändert. Die Schlüssel haben 1024 Bit und liegen als serialisierte Java-Objekte vor. Verschlüsselt wird direkt mit RSA, ohne ein Hybridverfahren. Deshalb nimmt `-encrypt` im veröffentlichten Stand nur Dateien bis 117 Bytes an: Das ist ein RSA-Block bei 1024 Bit abzüglich des Paddings. Längere Dateien bricht das Programm mit einer Fehlermeldung ab. Ich habe das erst im Oktober 2026 behoben.
+Das Programm kennt vier Befehle:
 
-Das war die Ausgabe, mit Exitcode 0:
+| Befehl     | Funktion                                                |
+| ---------- | ------------------------------------------------------- |
+| `-genkeys` | erzeugt ein RSA-Schlüsselpaar                           |
+| `-encrypt` | verschlüsselt eine Datei mit dem öffentlichen Schlüssel |
+| `-decrypt` | entschlüsselt eine Datei mit dem privaten Schlüssel     |
+| `-copy`    | kopiert eine Datei unverändert                          |
+
+Die Schlüssel haben 1024 Bit und liegen als serialisierte Java-Objekte vor. Verschlüsselt wird direkt mit RSA, ohne ein Hybridverfahren. Deshalb nimmt `-encrypt` im veröffentlichten Stand nur Dateien bis 117 Bytes an: Das ist ein RSA-Block bei 1024 Bit abzüglich des Paddings. Längere Dateien bricht das Programm mit einer Fehlermeldung ab. Ich habe das erst im Oktober 2026 behoben.
+
+Das war die Ausgabe. Das Programm beendete sich trotz des Fehlers mit Exitcode 0, ein Skript konnte also nicht erkennen, ob die Verschlüsselung geklappt hatte:
 
 ```text
 $ java javacrypt.MyCryptMain -encrypt pub.key big.bin big.enc
@@ -85,7 +103,7 @@ Der Code besteht heute aus vier Paketen für Kommandozeile, Verschlüsselung, Sc
 
 Version 3 liest keine Dateien, die mit Version 2 verschlüsselt wurden. Dafür bleibt [Version 2.1.0](https://github.com/eskopp/JavaCrypt/releases/tag/v2.1.0) verfügbar. Damit spätere Versionen Dateien von Version 3 lesen können, liegen im Repository Beispieldateien, die die Tests bei jedem Lauf entschlüsseln und mit dem Original vergleichen.
 
-So sieht JavaCrypt 3.0.1 heute aus. Das Beispiel verschlüsselt eine Datei mit 200.000 Bytes, verweigert das Überschreiben und erkennt eine Datei, die genau an einer Blockgrenze gekürzt wurde. Die Pfade sind gekürzt. Beide Fehler beenden das Programm mit Exitcode 2, und es bleibt keine Ausgabedatei zurück.
+So sieht JavaCrypt 3.0.1 heute aus. Das Beispiel verschlüsselt eine Datei mit 200.000 Bytes, verweigert das Überschreiben und erkennt eine Datei, die genau an einer Blockgrenze gekürzt wurde. Die Pfade sind gekürzt. Beide Fehler beenden das Programm mit Exitcode 2. Im ersten Fall bleibt die vorhandene Datei unverändert, im zweiten Fall bleibt keine halb entschlüsselte Datei zurück.
 
 ```text
 $ java -jar JavaCrypt.jar -genkeys priv.pem pub.pem
@@ -109,7 +127,7 @@ Error: The key does not match this file, or the file is damaged
 
 ## Rückblick und heutige Einordnung
 
-JavaCrypt ist ein Lernprojekt, das aus einer schulischen Arbeit stammt und später weiterentwickelt wurde. Es ist ausdrücklich eine Demo. Die Konstruktion des Dateiformats ist mein eigener Entwurf und wurde von niemandem geprüft. Der private Schlüssel liegt ohne Passphrase in einer Datei. Es gibt keine Signatur, jeder mit dem öffentlichen Schlüssel kann also eine gültige verschlüsselte Datei erzeugen, und die Dateigröße verrät die ungefähre Größe des Klartextes. Für den Schutz echter Daten ist es nicht geeignet.
+Zwischen dem Programm von 2018 und der heutigen Version liegen acht Jahre. JavaCrypt ist ein Lernprojekt, das aus einer schulischen Arbeit stammt und später weiterentwickelt wurde. Es ist ausdrücklich eine Demo. Die Konstruktion des Dateiformats ist mein eigener Entwurf und wurde von niemandem geprüft. Der private Schlüssel liegt ohne Passphrase in einer Datei. Es gibt keine Signatur, jeder mit dem öffentlichen Schlüssel kann also eine gültige verschlüsselte Datei erzeugen, und die Dateigröße verrät die ungefähre Größe des Klartextes. Für den Schutz echter Daten ist es nicht geeignet. Die schriftliche Seminarfacharbeit liegt mir nicht mehr vor, mit JavaCrypt ist aber ein Teil davon erhalten geblieben.
 
 Zum Schluss die Hilfe, die das Programm in Version 3.0.1 ausgibt:
 
