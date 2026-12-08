@@ -5,7 +5,6 @@ pubDate: 2026-10-30
 tags: ['Java', 'Kryptografie']
 sections: ['blog', 'code']
 draft: false
-mermaid: true
 heroImage: ../../../assets/images/posts/javacrypt/titelbild.png
 heroImageAlt: 'Terminalsitzung mit JavaCrypt: Schlüsselpaar erzeugen, Datei verschlüsseln, Dateikopf mit der Kennung JCRYPT und Entschlüsseln'
 ---
@@ -28,17 +27,7 @@ Alice will Bob eine geheime Nachricht schicken. Früher mussten beide dafür den
 
 Bob erzeugt ein Schlüsselpaar. Den öffentlichen Schlüssel kann er jedem geben, er ist wie ein offenes Vorhängeschloss. Den privaten Schlüssel behält Bob für sich. Alice nimmt das offene Schloss, sperrt ihre Nachricht damit ein und schickt sie los. Aufmachen kann das Schloss nur Bob mit seinem privaten Schlüssel. Auch Alice kann es nicht mehr öffnen, und jeder, der unterwegs mitliest, auch nicht.
 
-```mermaid
-%%{init: {"sequence": {"mirrorActors": false, "actorMargin": 160, "messageMargin": 45}}}%%
-sequenceDiagram
-    participant A as Alice
-    participant B as Bob
-    B->>B: 1. erzeugt Schlüsselpaar
-    B->>A: 2. öffentlicher Schlüssel (das offene Schloss)
-    A->>A: 3. verschlüsselt mit dem öffentlichen Schlüssel
-    A->>B: 4. Geheimtext (Mitleser sehen nur diesen)
-    B->>B: 5. entschlüsselt mit dem privaten Schlüssel
-```
+![Alice verschlüsselt mit Bobs öffentlichem Schlüssel, Bob entschlüsselt mit seinem privaten Schlüssel](../../../assets/images/posts/javacrypt/rsa-alice-bob.png)
 
 Dass das funktioniert, liegt an einer Eigenschaft von Primzahlen. Zwei sehr große Primzahlen zu multiplizieren ist leicht. Aus dem Ergebnis wieder die beiden Primzahlen zu finden, ist bei sehr großen Zahlen praktisch nicht zu schaffen. Das Ergebnis steckt im öffentlichen Schlüssel, die beiden Primzahlen stecken im privaten.
 
