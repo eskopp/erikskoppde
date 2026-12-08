@@ -19,7 +19,7 @@ In Thüringen soll das Seminarfach auf das wissenschaftliche Arbeiten an einer H
 
 _Die Andreas-Gordon-Schule in Erfurt. Foto: Z thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), über [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andreas-Gordon-Schule_Erfurt_2024-07-20.jpg)._
 
-Unsere Arbeit behandelte die Grundlagen der Kryptografie. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet.
+Unsere Arbeit behandelte die Grundlagen der Kryptografie. Wir waren zu viert und haben das Thema aus vier Blickwinkeln betrachtet: Gesellschaft und Recht, Sicherheit, Mathematik und Technik sowie Geschichte. Jeder von uns hat einen Teil bearbeitet, über die Teile der anderen schreibe ich hier nicht. Den praktischen Eigenanteil bildete JavaCrypt: ein Programm, das die Verfahren auf Dateien anwendet.
 
 ## JavaCrypt als praktischer Eigenanteil
 
@@ -39,7 +39,7 @@ Die schriftliche Arbeit und frühere Entwicklungsstände habe ich bisher nicht w
 
 Erhalten sind der Code in dem Stand, in dem ich ihn 2023 veröffentlicht habe, und das Klassendiagramm. Das Diagramm zeigt einen früheren Stand als den veröffentlichten: `MyUtils`, `shiftArgs`, `dumpKey` und `getHexString` sowie `Vector` und `Hashtable` kommen im Code von 2023 nicht mehr vor. Datieren lässt sich das Bild nicht.
 
-Als Fertigstellung des Projekts nenne ich den 1. April 2018. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
+Zeitlich lässt sich das Projekt so einordnen: Die Seminarfacharbeit wurde im Februar 2018 abgegeben, im März 2018 folgte die Vorstellung der Arbeiten, und ab Ostern, dem 1. April 2018, begannen in Thüringen die Abiturprüfungen. Der Git-Verlauf kann das nicht belegen, denn er beginnt erst 2023.
 
 ## Die Veröffentlichung auf GitHub im Jahr 2023
 
