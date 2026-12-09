@@ -22,7 +22,7 @@
         "@eslint/js": "^10.0.1",
         "@fontsource/inter": "^5.2.8",
         "@fontsource/jetbrains-mono": "5.3.1",
-        "@fontsource/lato": "5.3.0",
+        "@fontsource/lato": "5.3.1",
         "@fontsource/source-sans-3": "5.3.2",
         "@iconify-json/lucide": "^1.2.164",
         "@iconify-json/simple-icons": "^1.2.105",
@@ -209,7 +209,7 @@
 
     "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
 
-    "@fontsource/lato": ["@fontsource/lato@5.3.0", "", {}, "sha512-0WhF/4rhrw+ErIyneKvhHn2YAl+xf8GDtllgOgOzDmeaSlLQtjpChXaQOpWhG2BchQW0WJy2zLV12Hdg0ndOMw=="],
+    "@fontsource/lato": ["@fontsource/lato@5.3.1", "", {}, "sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg=="],
 
     "@fontsource/source-sans-3": ["@fontsource/source-sans-3@5.3.2", "", {}, "sha512-outzgu8IAX3zQ/YI5IxjDQ1Ibg7ksY/2lsqF2IoLWcy7awDHm6SuPVJCoqpLak8RIQbWvzqJqcx0b9tY8PSQKg=="],
 
