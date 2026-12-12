@@ -4,9 +4,8 @@ description: Wie diese Website mit personenbezogenen Daten umgeht.
 translationKey: datenschutz
 ---
 
-Diese Website setzt keine Cookies und sammelt selbst keine Daten. Es gibt keine
-Analyse- oder Tracking-Tools, keine Kommentarfunktion und keine
-Formulare (siehe [Abschnitt 5](#5-analyse--und-tracking-tools)). Als Hosting-Dienst wird GitHub Pages
+Diese Website lädt Google Tag Manager zur Verwaltung von Website-Tags.
+Als Hosting-Dienst wird GitHub Pages
 genutzt, wodurch technische Zugriffsdaten durch den Hosting-Anbieter
 verarbeitet werden (siehe [Abschnitt 3](#3-hosting)).
 
@@ -20,8 +19,7 @@ Erik Skopp
 
 Diese Website ist eine statische Seite ohne eigenes Backend und ohne
 Datenbank. Es findet keine Registrierung statt, es gibt kein Nutzerkonto
-und keine Möglichkeit, Daten einzugeben. Ich selbst erhebe und speichere
-keine personenbezogenen Daten.
+und keine Möglichkeit, Daten über Formulare einzugeben.
 
 ## 3. Hosting
 
@@ -36,14 +34,17 @@ Datenschutzerklärung von GitHub:
 
 ## 4. Cookies und lokale Speicherung
 
-Diese Website setzt keine Cookies. Die gewählte Theme-Einstellung (hell oder dunkel) wird ausschließlich im `localStorage` des Browsers gespeichert.
+Die gewählte Theme-Einstellung (hell oder dunkel) wird im `localStorage` des Browsers gespeichert.
 Diese Information verlässt das Gerät nicht und wird an keinen Server
 übertragen.
 
 ## 5. Analyse- und Tracking-Tools
 
-Auf dieser Website werden keine Analyse- oder Tracking-Tools eingesetzt.
-Es findet keine Reichweitenmessung statt.
+Beim Seitenaufruf lädt der Browser den Google Tag Manager von Google Ireland
+Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei wird eine
+Verbindung zu Google aufgebaut und die IP-Adresse übermittelt. Welche weiteren
+Daten verarbeitet werden, hängt von den im Container veröffentlichten Tags ab.
+Weitere Informationen finden Sie in der [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
 ## 6. Verwendete Software-Pakete
 
