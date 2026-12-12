@@ -92,6 +92,20 @@ const meta: SeoMeta =
     <Font cssVariable="--font-lato" />
     <Font cssVariable="--font-jetbrains-mono" preload />
     <ClientRouter />
+    {import.meta.env.PROD && (
+        <script is:inline>
+          (() => {
+            if (location.hostname !== 'erikskopp.de' || window.erikskoppGtmLoaded) return;
+            window.erikskoppGtmLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WDNM5Q8M';
+            document.head.append(script);
+          })();
+        </script>
+    )}
     {/* Apply persisted theme as early as possible to avoid FOUC. */}
     <script is:inline>
       (function () {
