@@ -52,7 +52,7 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "daisyui": "^5.8.3",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "katex": "^0.19.1",
