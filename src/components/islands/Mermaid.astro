@@ -15,12 +15,17 @@
 
   let renderId = 0;
   let isRendering = false;
+  let pendingRender = false;
 
   async function renderMermaid() {
-    if (isRendering) return;
+    if (isRendering) {
+      pendingRender = true;
+      return;
+    }
 
     const theme = getMermaidTheme();
     isRendering = true;
+    pendingRender = false;
 
     try {
       // Re-initialize config with the current theme
@@ -51,6 +56,9 @@
       console.error('Mermaid render error:', e);
     } finally {
       isRendering = false;
+      if (pendingRender) {
+        void renderMermaid();
+      }
     }
   }
 

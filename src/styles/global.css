@@ -525,6 +525,7 @@
     @apply text-base-content;
     line-height: 1.75;
     font-size: 1.0625rem;
+    overflow-wrap: break-word;
   }
 
   .prose-chirpy h1,
@@ -656,6 +657,28 @@
   }
   .prose-chirpy table {
     @apply my-6 w-full border-collapse text-left text-sm;
+  }
+  .chirpy-table-wrapper {
+    @apply my-6 max-w-full overflow-x-auto;
+  }
+  .prose-chirpy .chirpy-table-wrapper > table {
+    @apply my-0;
+    overflow-wrap: normal;
+  }
+  .prose-chirpy iframe,
+  .prose-chirpy video,
+  .chirpy-mermaid svg {
+    max-width: 100%;
+  }
+  .prose-chirpy .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.5rem;
+  }
+  .chirpy-mermaid-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
   }
   .prose-chirpy table th,
   .prose-chirpy table td {
