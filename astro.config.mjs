@@ -18,6 +18,7 @@ import { satteriAsHTML } from './src/plugins/satteri-ashtml';
 import { satteriBaseLinks } from './src/plugins/satteri-base-links';
 import { satteriAutolinkHeadings } from './src/plugins/satteri-autolink-headings.ts';
 import { satteriMermaid } from './src/plugins/satteri-mermaid.ts';
+import { satteriResponsiveTables } from './src/plugins/satteri-responsive-tables.ts';
 import { satteriNamedLinks } from './src/plugins/satteri-named-links.ts';
 import { satteriInternalLinks } from './src/plugins/satteri-internal-links.ts';
 import { LINKS } from './src/data/links.ts';
@@ -86,8 +87,14 @@ function collectUnlistedUrls() {
             if (!entry.data.unlisted) continue;
             // Derive locale and slug from the entry id (e.g. "en/my-post.md").
             const segs = entry.id.split(/[\\/]/);
-            const locale = segs[0] && /** @type {readonly string[]} */ (SITE.locales).includes(segs[0]) ? segs[0] : SITE.defaultLocale;
-            const slug = segs.slice(1).join('/').replace(/\.(md|mdx)$/i, '');
+            const locale =
+              segs[0] && /** @type {readonly string[]} */ (SITE.locales).includes(segs[0])
+                ? segs[0]
+                : SITE.defaultLocale;
+            const slug = segs
+              .slice(1)
+              .join('/')
+              .replace(/\.(md|mdx)$/i, '');
             if (locale === SITE.defaultLocale) {
               unlistedPathSegments.add(`posts/${slug}`);
             } else {
@@ -230,9 +237,10 @@ export default defineConfig({
         }),
         satteriExternalLinks({
           target: '_blank',
-          rel: ['nofollow', 'noopener', 'noreferrer']
+          rel: ['nofollow', 'noopener', 'noreferrer'],
         }),
         satteriBaseLinks({ base: BASE }),
+        satteriResponsiveTables(),
       ],
     }),
   },
