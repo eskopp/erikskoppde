@@ -21,6 +21,8 @@ export default [
     rules: {
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
+      // TypeScript checks this itself; the rule does not know globals such as Response.
+      'no-undef': 'off',
     },
   },
   ...astro.configs.recommended,
