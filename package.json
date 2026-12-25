@@ -62,7 +62,7 @@
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "satori": "^0.67.1",
-    "shiki": "^4.7.0",
+    "shiki": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"
