@@ -10,7 +10,7 @@
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
         "@lichess-org/pgn-viewer": "^2.7.3",
-        "@nullpinter/satteri-katex": "^0.3.0",
+        "@nullpinter/satteri-katex": "^0.4.0",
         "astro": "^7.5.2",
         "astro-expressive-code": "^0.44.4",
         "astro-icon": "^1.2.0",
@@ -314,7 +314,7 @@
 
     "@nodable/entities": ["@nodable/entities@3.1.0", "", {}, "sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ=="],
 
-    "@nullpinter/satteri-katex": ["@nullpinter/satteri-katex@0.3.0", "", { "dependencies": { "katex": "^0.18.4" }, "peerDependencies": { "satteri": "^0.11.5" } }, "sha512-8drrGa5Xz2JdpEhczDWNMh+vohiPNi6v43EONdGop3y/HMkyTNM6pNi7iP1+H4N0fg7tOo365yG/5X8Swgt/aw=="],
+    "@nullpinter/satteri-katex": ["@nullpinter/satteri-katex@0.4.0", "", { "dependencies": { "katex": "^0.18.4" }, "peerDependencies": { "satteri": "^0.12.0" } }, "sha512-UQrTNh/F5LezsJ25F9wjcRDKxSLeX1s4mGWEZhDxWBxyZuAuPx+HPcnWao/s7Vv1oMOXZLOTjnIAXHSUCRaqlw=="],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 
