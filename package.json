@@ -42,7 +42,7 @@
     "@emnapi/runtime": "1.11.3",
     "@eslint/js": "^10.0.1",
     "@fontsource/inter": "^5.3.2",
-    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/jetbrains-mono": "6.0.1",
     "@fontsource/lato": "5.3.1",
     "@fontsource/source-sans-3": "5.3.2",
     "@iconify-json/lucide": "^1.2.170",
